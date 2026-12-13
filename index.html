@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRECIOS YAPE RAYO Y CHERRY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#0f0c06;--panel:#1d170bf0;--panel2:#2b2211;--linea:#57431a;--linea2:#a67c1d;
+  --texto:#fff9ea;--suave:#cdbf9f;--a:#ffc21f;--a1:#ffe07a;--a2:#ff9d00;--a3:#a86200;--sobre:#241500;--luz:255,185,30;
+  --t:"Outfit",system-ui,sans-serif;
+}
+body[data-vista="cherry"]{
+  --fondo:#130506;--panel:#251012f0;--panel2:#3a181b;--linea:#63262c;--linea2:#b93c48;
+  --texto:#fff5f5;--suave:#e0b9bb;--a:#ff4a5c;--a1:#ff9298;--g1:#f7475a;--g2:#e11c34;--a2:#c20d25;--a3:#6d0613;--sobre:#fff;--luz:255,45,65;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font:500 16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;min-height:100vh}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--a1);outline-offset:2px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--t)}
+[hidden]{display:none!important}
+.caja{width:100%;max-width:1240px;margin:0 auto;padding:0 20px}
+#particulas,#chispas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#chispas{z-index:8}
+main .caja,footer{position:relative;z-index:2}
+
+.arriba{position:absolute;top:0;left:0;right:0;z-index:4;padding-top:18px}
+.arriba .caja{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.yape{display:flex;align-items:center;gap:9px;background:#742284;border-radius:12px;padding:9px 16px;font:700 16px/1.3 var(--t);color:#fff}
+.yape::before{content:"S/";background:#13d1c0;color:#23042b;border-radius:7px;padding:1px 7px;font-weight:900}
+.tabs{display:flex;gap:4px;background:#0c0905d9;border:1px solid var(--linea);border-radius:14px;padding:5px}
+.tabs button{border:0;background:transparent;border-radius:10px;padding:9px 18px;font:700 16px/1.3 var(--t)}
+.tabs button:hover{background:#ffffff17}
+.tabs [aria-selected="true"],.tabs [aria-selected="true"]:hover,.mas{background:linear-gradient(var(--g1,var(--a1)),var(--g2,var(--a)) 45%,var(--a2));color:var(--sobre)}
+
+.hero{position:relative;min-height:490px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:90px 20px 30px;text-align:center;overflow:hidden}
+.hero .foto,.hero canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero canvas{image-rendering:pixelated}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 65% at 50% 45%,rgba(var(--luz),.2),transparent),linear-gradient(#0009,#0007 45%,var(--fondo))}
+.hero>div{position:relative;z-index:2}
+.logo{height:310px;max-width:88vw;object-fit:contain;display:block;margin:0 auto;filter:drop-shadow(0 0 34px rgba(var(--luz),.5));animation:flotar 5s ease-in-out infinite}
+@keyframes flotar{50%{transform:translateY(-12px)}}
+.letras{font-size:clamp(58px,12vw,136px);font-weight:900;line-height:1;background:linear-gradient(#fff,var(--a1) 35%,var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 var(--a3)) drop-shadow(0 0 30px rgba(var(--luz),.5))}
+.aviso-soles{margin-top:18px;font:700 clamp(19px,2.6vw,25px)/1.3 var(--t)}
+.aviso-soles b{color:var(--a)}
+
+.tienda{display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px;align-items:start;margin-top:14px}
+.lado{position:sticky;top:18px;background:var(--panel);border:1px solid var(--linea);border-radius:18px;overflow:hidden}
+.lado h2{font-size:20px;font-weight:800;padding:18px 20px;background:linear-gradient(var(--panel2),transparent)}
+.cats button{width:100%;display:flex;align-items:center;gap:14px;border:0;border-top:1px solid var(--linea);background:transparent;padding:11px 18px;font:700 17px/1.2 var(--t);text-align:left;transition:background .2s,padding .2s}
+.cats button:hover{background:rgba(var(--luz),.09);padding-left:23px}
+.cats [aria-pressed="true"]{background:linear-gradient(90deg,rgba(var(--luz),.3),transparent);color:var(--a1)}
+.ico{width:44px;height:44px;flex:none;display:grid;place-items:center}
+.ico img,.ico svg{max-width:100%;max-height:100%}.ico svg{width:34px}
+
+.cabeza{background:var(--panel);border:1px solid var(--linea);border-radius:18px;padding:22px 24px}
+.cabeza h2{font-size:34px;font-weight:900;line-height:1.1;color:var(--a)}
+.cabeza p{color:var(--suave);margin-top:6px;max-width:64ch}
+.subs{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.subs button{display:flex;align-items:center;gap:9px;background:var(--panel2);border:1px solid var(--linea);border-radius:13px;padding:7px 16px 7px 9px;font:700 16px/1.2 var(--t);transition:transform .15s,border-color .15s}
+.subs button:hover{border-color:var(--a);transform:translateY(-2px)}
+.subs .ico{width:34px;height:34px}.subs .ico svg{width:26px}
+.subs [aria-pressed="true"]{background:linear-gradient(var(--g1,var(--a1)),var(--g2,var(--a)) 45%,var(--a2));color:var(--sobre);border-color:transparent}
+
+.titulo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:26px 0 16px}
+.titulo h3{font-size:27px;font-weight:800;margin-right:auto}
+.copiar{background:var(--panel);border:1px solid var(--linea2);border-radius:11px;padding:8px 14px;font-size:14px;font-weight:700}
+.copiar:hover{background:var(--panel2);border-color:var(--a)}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.prod{background:linear-gradient(var(--panel2),var(--panel) 60%);border:1px solid var(--linea);border-radius:18px;padding:18px 16px 16px;display:flex;flex-direction:column;animation:entrar .55s backwards cubic-bezier(.2,.9,.3,1.25);animation-delay:calc(var(--i)*55ms);transition:border-color .2s,box-shadow .2s,transform .18s ease-out}
+@keyframes entrar{from{opacity:0;transform:translateY(44px) scale(.88)}}
+.prod:hover{border-color:var(--a);box-shadow:0 12px 34px rgba(var(--luz),.2)}
+.foto-p{height:158px;display:grid;place-items:center;background:radial-gradient(closest-side,rgba(var(--luz),.22),transparent)}
+.foto-p img{max-width:100%;height:158px;object-fit:contain;filter:drop-shadow(0 8px 12px #000a);transition:transform .3s cubic-bezier(.2,.8,.3,1.4)}
+.foto-p svg{width:92px}
+.prod:hover .foto-p img{transform:scale(1.1) translateY(-4px)}
+.prod h4{margin:14px 0 2px;font:800 19px/1.2 var(--t);text-align:center}
+.normal{text-align:center;color:var(--suave);font-size:14px;margin-bottom:12px}
+.precios{margin-top:auto;display:grid;gap:8px}
+.precio{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid var(--linea2);border-radius:12px;padding:7px 13px}
+.precio span{font-weight:800;font-size:15px}
+.precio b{font:800 23px/1.2 var(--t);white-space:nowrap}
+.precio.p80{background:linear-gradient(var(--g1,var(--a1)),var(--g2,var(--a)) 45%,var(--a2));color:var(--sobre);border-color:transparent;box-shadow:0 4px 0 var(--a3)}
+.sup{max-width:640px}.sup .rejilla{grid-template-columns:1fr 1fr}
+.sup .foto-p,.sup .foto-p img{height:215px}
+.gran{text-align:center;font:900 36px/1.1 var(--t);color:var(--a);margin:8px 0 12px;white-space:nowrap}
+.nego{text-align:center;border-radius:12px;background:#b3152b;color:#fff;font-weight:800;padding:8px}
+
+
+.calculadora{padding-top:130px}
+.calculadora h1{font-size:clamp(38px,6vw,64px);font-weight:900;line-height:1.05;color:var(--a)}
+.calculadora h1+p{color:var(--suave);font-size:18px;margin:10px 0 26px}
+.ajustes{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:end;margin-bottom:20px}
+.check{display:flex;gap:10px;align-items:center;padding-bottom:10px}
+.check input{width:20px;height:20px;accent-color:var(--a)}
+.campo{width:100%;background:#0b0804;border:1px solid var(--linea2);border-radius:11px;padding:10px 13px}
+.campo::placeholder{color:#a8987a}
+#tc{width:130px;display:block;margin-top:4px}
+.calc{background:var(--panel);border:1px solid var(--linea);border-radius:18px;overflow:hidden}
+.cf{display:grid;grid-template-columns:minmax(0,1.5fr) 125px repeat(4,minmax(84px,1fr)) 40px;gap:12px;align-items:center;padding:13px 18px}
+.cf+.cf{border-top:1px solid var(--linea)}
+.cf.cab{background:var(--panel2);font-weight:700}.cab .d{text-align:right;color:var(--a)}
+.val{text-align:right;font:800 20px/1.3 var(--t);white-space:nowrap}
+.val i{display:none;font:700 14px/1.3 "Plus Jakarta Sans",sans-serif;color:var(--suave)}
+.quitar{border:0;background:transparent;border-radius:10px;height:40px;font-size:24px;line-height:1}
+.quitar:hover{background:var(--panel2)}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.mas{border:0;border-radius:11px;padding:10px 18px;font:800 16px/1.3 var(--t)}
+
+#nota{color:var(--suave);padding-block:56px 36px;font-size:15px;text-align:center}
+#aviso{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:#fff;color:#241500;border-radius:11px;padding:11px 20px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#aviso.ver{opacity:1}
+
+@media(max-width:960px){
+  .tienda{grid-template-columns:minmax(0,1fr);gap:14px}
+  .lado{top:0;z-index:5;margin-inline:-20px;border-radius:0;border-inline:0;background:var(--fondo)}
+  .lado h2{display:none}
+  .cats{display:flex;overflow-x:auto;scrollbar-width:none;gap:8px;padding:10px 20px}
+  .cats button{width:auto;flex:none;gap:8px;border:1px solid var(--linea);border-radius:13px;padding:6px 14px 6px 8px;font-size:16px}
+  .cats button:hover{padding-left:8px}
+  .cats [aria-pressed="true"]{background:rgba(var(--luz),.25);border-color:var(--a)}
+  .cats .ico{width:32px;height:32px}
+  .cf.cab{display:none}.cf{grid-template-columns:repeat(4,1fr)}
+  .cf .n{grid-column:1/-1;grid-row:1;padding-right:48px}.cf .u{grid-column:1/-1}
+  .cf .quitar{grid-column:4;grid-row:1;justify-self:end;width:40px}
+  .val{text-align:left;font-size:17px}.val i{display:block}
+}
+@media(max-width:560px){
+  .caja{padding-inline:14px}.lado{margin-inline:-14px}.cats{padding-inline:14px}
+  .arriba .caja{justify-content:center}.yape{display:none}
+  .tabs{width:100%}.tabs button{flex:1;padding-inline:4px;font-size:15px}
+  .hero{min-height:390px;padding-bottom:20px}.logo{height:230px}
+  .cabeza{padding:18px 16px}.cabeza h2{font-size:28px}
+  .subs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.subs button{padding-right:8px;font-size:15px;text-align:left}
+  .titulo h3{width:100%}
+  .rejilla,.sup .rejilla{grid-template-columns:1fr 1fr;gap:10px}
+  .prod{padding:12px 9px 10px;border-radius:15px}
+  .foto-p,.foto-p img{height:112px}.sup .foto-p,.sup .foto-p img{height:150px}
+  .prod h4{font-size:16px}.gran{font-size:26px}
+  .precio{padding:6px 9px}.precio b{font-size:18px}.precio span{font-size:14px}
+  .calculadora{padding-top:100px}
+}
+
+/* animaciones */
+.hero .foto{scale:1.07;translate:calc(var(--mx,0)*-14px) calc(var(--my,0)*-9px);transition:translate .5s ease-out;animation:acercar 16s ease-in-out infinite alternate}
+@keyframes acercar{to{transform:scale(1.08)}}
+.logo,.letras{translate:calc(var(--mx,0)*12px) calc(var(--my,0)*8px)}
+.logo{animation:flotar 4s ease-in-out infinite,brillo 2.6s ease-in-out infinite}
+@keyframes brillo{50%{filter:drop-shadow(0 0 58px rgba(var(--luz),.95))}}
+.foto-p img,.foto-p svg{animation:mecer 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*-.45s)}
+@keyframes mecer{50%{translate:0 -8px}}
+.precio.p80,.tabs [aria-selected="true"],.subs [aria-pressed="true"],.mas{position:relative;overflow:hidden}
+.precio.p80::after,.tabs [aria-selected="true"]::after,.subs [aria-pressed="true"]::after,.mas::after{content:"";position:absolute;inset:0 auto 0 0;width:45%;background:linear-gradient(100deg,transparent,#ffffffb5,transparent);translate:-130% 0;animation:destello 3.6s ease-in-out infinite;animation-delay:calc(var(--i,0)*.16s);pointer-events:none}
+@keyframes destello{0%,55%{translate:-130% 0}100%{translate:330% 0}}
+.cats [aria-pressed="true"] .ico,.subs [aria-pressed="true"] .ico{animation:saltar 1.5s ease-in-out infinite}
+.cats button:hover .ico,.subs button:hover .ico{animation:saltar .6s ease-in-out infinite}
+@keyframes saltar{50%{translate:0 -4px;rotate:-5deg}}
+.gran{animation:latir 2s ease-in-out infinite}
+@keyframes latir{50%{scale:1.06}}
+.cabeza{animation:bajar .4s backwards ease-out}
+@keyframes bajar{from{opacity:0;transform:translateY(-12px)}}
+#pausa{display:block;margin:14px auto 0}
+.quieto *,.quieto *::after{animation:none!important;transition:none!important}
+</style>
+</head>
+<body data-vista="rayo">
+<canvas id="particulas" aria-hidden="true"></canvas><canvas id="chispas" aria-hidden="true"></canvas>
+<header class="arriba"><div class="caja">
+  <div class="yape">Precios para Yape</div>
+  <div class="tabs" role="tablist" aria-label="Secciones">
+    <button role="tab" id="t-rayo" aria-controls="rayo" data-v="rayo">RayoMC</button>
+    <button role="tab" id="t-cherry" aria-controls="cherry" data-v="cherry">CherryBox</button>
+    <button role="tab" id="t-calc" aria-controls="calc" data-v="calc">Calculadora</button>
+  </div>
+</div></header>
+<main>
+<section id="rayo" role="tabpanel" aria-labelledby="t-rayo">
+  <div class="hero"><canvas id="cv-rayo" width="320" height="100" aria-hidden="true"></canvas>
+    <img class="foto" src="https://i.postimg.cc/pLwYxrGF/IMG-20260420-WA0007.jpg" alt="" onerror="this.remove()">
+    <div><h1 style="font-size:0"><img class="logo" alt="RayoMC" src="https://dunb17ur4ymx4.cloudfront.net/webstore/logos/fc0dec499627b9153fb755839afaebfc9eb92d6e.png" onerror="this.parentNode.outerHTML='<h1 class=letras>RayoMC</h1>'"></h1>
+    <p class="aviso-soles">Todos los precios están en <b>soles (S/)</b></p></div></div>
+  <div class="caja tienda">
+    <nav class="lado" aria-label="Categorías"><h2>Categorías</h2><div class="cats" id="cats-rayo"></div></nav>
+    <div id="lista-rayo"></div>
+  </div>
+</section>
+<section id="cherry" role="tabpanel" aria-labelledby="t-cherry" hidden>
+  <div class="hero"><canvas id="cv-cherry" width="320" height="100" aria-hidden="true"></canvas>
+    <div><h1 style="font-size:0"><img class="logo" alt="CherryBox" src="https://dunb17ur4ymx4.cloudfront.net/webstore/logos/ae69482c8e48a727eadd99e219fbf713ce1bb209.png" onerror="this.parentNode.outerHTML='<h1 class=letras>CherryBox</h1>'"></h1>
+    <p class="aviso-soles">Todos los precios están en <b>soles (S/)</b></p></div></div>
+  <div class="caja tienda">
+    <nav class="lado" aria-label="Categorías de CherryBox"><h2>Categorías</h2><div class="cats" id="cats-cherry"></div></nav>
+    <div id="lista-cherry"></div>
+  </div>
+</section>
+<section id="calc" class="calculadora" role="tabpanel" aria-labelledby="t-calc" hidden>
+  <div class="caja"><h1>De dólares a soles</h1><p>Escribe el precio original en dólares y sale en soles con cada descuento.</p>
+    <div class="ajustes">
+      <label>Soles por dólar<input class="campo" id="tc" type="number" min="0" step="0.001" inputmode="decimal"></label>
+      <label class="check"><input type="checkbox" id="red"> Redondear a 50 céntimos</label>
+    </div>
+    <div class="calc">
+      <div class="cf cab"><span>Producto</span><span>Dólares ($)</span><span class="d">-60%</span><span class="d">-70%</span><span class="d">-75%</span><span class="d">-80%</span><span></span></div>
+      <div id="filas"></div>
+    </div>
+    <div class="acciones">
+      <button class="mas" id="mas">Agregar producto</button>
+      <button class="copiar" data-c="60">Copiar 60%</button>
+      <button class="copiar" data-c="70">Copiar 70%</button>
+      <button class="copiar" data-c="75">Copiar 75%</button>
+      <button class="copiar" data-c="80">Copiar 80%</button>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="caja" id="nota"><span></span><button class="copiar" id="pausa"></button></footer>
+<div id="aviso" role="status"></div>
+<script>
+/* ========= PRECIOS: ["nombre", precio ORIGINAL en dólares (el tachado)] ========= */
+const TIPO_DE_CAMBIO = 3.472;
+
+const SUPREME = [["Supreme temporal (30 días)", 20], ["Supreme permanente", 70]]; // sin descuento
+
+const boosters = n => [[`${n} 30 min`,16.99],[`${n} 1 hora`,20.99],[`${n} 3 horas`,24.99],[`${n} 6 horas`,28.99]];
+
+const RANGOS = [["VIP",6.26],["Chispa",12.5],["Electro",25],["Trueno",37.5],["Rayo",47.5]]; // iguales en todas las modalidades
+const LLAVES_BOX = [["Llave Tag x2",2.4],["Llave Koth x4",3.63],["Llave Premium x2",6.48],["Llave Custom x2",6.65],["Llave Kits x2",7]];
+const PICOS_BOX = [["Pico Dupli x2",25],["Pico Soul Eterno 3x3",72]];
+
+const RAYO = [
+  { nombre:"GameBox", grupos:{
+    "Rangos":RANGOS,
+    "Kits":[["Kit Tekken x1",16.68],["Kit Valorant x1",20],["Kit Pokemon x1",25],["Kit Halo x1",30],["Kit Spiderman x1",37.5],["Kit Totem",17],["Kit Notch",16]],
+    "Llaves":LLAVES_BOX,
+    "Picos":PICOS_BOX }},
+  { nombre:"CartoonBox", grupos:{
+    "Rangos":RANGOS,
+    "Kits":[["Kit Mojo Jojo x1",14],["Kit Samurai Jack x1",24],["Kit Ben10 x1",37.5],["Kit Notch",16],["Kit Totem",17]],
+    "Llaves":LLAVES_BOX,
+    "Picos":PICOS_BOX }},
+  { nombre:"BajoterraBox", grupos:{
+    "Rangos":RANGOS,
+    "Kits":[["Kit Doc",20],["Kit Dr. Blakk",24],["Kit Eli Shane",37.5],["Kit Notch",16],["Kit Totem",17]],
+    "Llaves":LLAVES_BOX,
+    "Picos":PICOS_BOX }},
+  { nombre:"FullPvP", grupos:{
+    "Rangos":RANGOS,
+    "Kits":[["Kit Creeper",16.68],["Kit Piglin",20],["Kit Dragon",37.5]],
+    "Llaves":LLAVES_BOX,
+    "Picos":[["Pico Soul Eterno 3x3",72]] }},
+  { nombre:"Gens", grupos:{
+    "Rangos":RANGOS,
+    "Llaves":[["Llave Tag x2",2.4],["Llave Esencias x2",13.99],["Llave Multiplicador x2",16.99],["Llave Koth x4",19.99],["Llave Legendaria x2",23.99],["Llave Rayo x2",27.99],["Llave Gens x2",32.99]],
+    "Kits":[["Kit Tormenta",13.99],["Kit Tempestad",20.99],["Kit Zeus",37.99]],
+    "Boosters":[...boosters("Drop Triple"),...boosters("Drop Nivel"),...boosters("Drop Velocidad")],
+    "Items":[["Tolva ∞ +9 drops",24.98],["Chunkloader 1x1",24.98],["Chunkloader 3x3",29.98],["Chunkloader 5x5",34.98],["Chunkloader 7x7",39.98],["Sellwand ∞ x2",9.98],["Sellwand ∞ x3",17.48],["Sellwand ∞ x4",22.48],["Sellwand ∞ x5",27.48]],
+    "Mascotas":[["Pet Slot +1",6.99],["Pet Slot +4",12.99],["Egg Pet Raro x3",22.47],["Egg Pet Raro x6",29.97],["Egg Pet Legendario x3",27.47],["Egg Pet Legendario x6",34.97],["Egg Pet Mítico x3",37.47],["Egg Pet Mítico x6",44.97]],
+    "Multiplicadores":[["Multiplicador x2",2.99],["Multiplicador x4",5.99],["Multiplicador x6",8.99],["Multiplicador x8",11.99],["Multiplicador x10",15.99]],
+    "Slots de Gens":[["Slots +3",2.99],["Slots +5",5.99],["Slots +10",8.99],["Slots +15",11.99],["Slots +20",15.99]],
+    "Esencias":[["Esencias 500T",18.99],["Esencias 2.5Q",26.99],["Esencias 5Q",37.99]] }},
+  { nombre:"Otros", grupos:{
+    "Tags unban":[["Tag Unban Básico",25],["Tag Unban Intermedio",50],["Tag Unban Avanzado",75],["Tag Unban Premium",100],["Tag Unban Élite",125],["Tag Unblacklist",200]],
+    "Variedad":[["Rollback - Revive",37.5],["Tag Discord Unban",25]] }},
+];
+
+/* ---------- CherryBox ---------- */
+const SAKURA = [["Sakura temporal (30 días)",25],["Sakura permanente",75]]; // sin descuento
+const RANGOS_CHERRY = [["Semilla",6.26],["Brote",11.25],["Pétalo",21.5],["Carmesí",33.34],["Cherry",40]]; // iguales en todas
+const LLAVES_CHERRY = [["Llave Tag x2",1.76],["Llave Koth x4",3.63],["Llave Legendaria x2",6.48],["Llave Custom x2",6.3],["Llave Kits OP x2",7]];
+const LLAVES_MEME = [["Llave Tag x2",1.76],["Llave Koth x4",3.63],["Llave Legendaria x2",6.48],["Llave Custom x2",6.65],["Llave Kits OP x2",9]]; // Custom y Kits OP cuestan más en MemeBox
+
+const CHERRY = [
+  { nombre:"LatamBox", grupos:{
+    "Rangos":RANGOS_CHERRY,
+    "Kits":[["Kit Meteor",16.68],["Kit Nexus",25],["Kit Eclipse",35],["Kit Totem",18],["Kit Notchs",23.8]],
+    "Llaves":LLAVES_CHERRY }},
+  { nombre:"BajoBox", grupos:{
+    "Rangos":RANGOS_CHERRY,
+    "Kits":[["Kit Elemental de Tierra",16.68],["Kit Elemental de Aire",25],["Kit Elemental de Burpy",35],["Kit Totem x1",15],["Kit Manzana Encantada x1",40]],
+    "Llaves":LLAVES_CHERRY }},
+  { nombre:"MemeBox", grupos:{
+    "Rangos":RANGOS_CHERRY,
+    "Kits":[["Kit Dame Tu Cosita x1",16.68],["Kit Skibidi Toilet x1",25],["Kit Gigachad x1",35],["Kit Totem x1",15],["Kit Manzana Encantada x1",40]],
+    "Llaves":LLAVES_MEME }},
+  { nombre:"Otros", nota:"Antes de comprar un unban, unblacklist o rollback, pide autorización con un ticket en el Discord de CherryBox.", grupos:{
+    "Tags unban":[["Tag Unban Básico",15],["Tag Unban Intermedio",20],["Tag Unban Avanzado",25],["Tag Unban Premium",30],["Tag Unban Élite",35],["Tag Unblacklist",75]],
+    "Variedad":[["Tag Discord Unban",15],["Rollback",31]] }},
+];
+
+/* ========= ÍCONOS PIXELADOS ========= 1 color, 2 claro, 3 oscuro, 4 madera, 5 blanco, 6 negro, 7 brillo */
+const DIBUJOS = {
+corona:["............",".2...22...1.",".11..11..11.",".111.11.111.",".1111111111.",".1151111511.",".1111111111.",".3333333333.","............"],
+llave:["..2222......",".211113.....",".21..13.....",".21..13.....",".211113.....","..333113....",".....3113...","......3113..",".......31131","........3113",".......31.31",".........3.."],
+pico:["...22222....","..2111111...","...333.4113.","......443113",".....44..113","....44...313","...44....31.","..44.....3..",".44.........","44.........."],
+peto:["222......222","2111....1113","211111111113","211111111113",".3.111111.3.","...211113...","...211113...","...211113...","...211113...","...333333..."],
+manzana:["......4.....",".....44.....","...11.4.11..","..251111113.",".2511111113.",".2111111113.",".1111111133.","..11111113..","..31111133..","...33..33..."],
+totem:["....2222....","...211113...","...271173...","...211113...","222111111333","211111111113",".3.211113.3.","...211113...","....2113....","....3333...."],
+huevo:[".....22.....","....2111....","...251113...","...211113...","..21311113..","..21111313..","..21131113..","..31111133..","...311133...","....3333...."],
+pocion:["....4444....",".....55.....","....5..5....","....5..5....","...511115...","..51121115..","..51211115..","..51111315..","..51111115..","...555555..."],
+gema:["...222222...","..25111133..",".2511111133.",".2221111333.","..21111133..","...211133...","....2133....",".....13....."],
+moneda:["...222222...","..21111113..",".2111331113.",".2113311113.",".2111133113.",".2111331113.","..21111113..","...333333..."],
+ticket:["222222222222","211111111113","211166661113",".1116556111.",".1116556111.","211166661113","211111111113","333333333333"],
+corazon:["..22....11..",".2511..1113.","251111111113","211111111113",".1111111113.","..11111113..","...111113...","....1113....",".....13....."],
+tolva:["222222222222","211111111113","216666666613",".1111111113.","..11111113..","....1113....","....1113....",".....13....."],
+bloque:["222222222222","244111111443","241166661143","211677776113","211677776113","211677776113","211677776113","241166661143","244111111443","333333333333"],
+vara:["......2112..","....222113..",".....41113..","....44.313..","...44...3...","..44........",".44.........","44.........."],
+espada:[".........222","........2513",".......2513.","......2513..",".3...2513...",".33.2513....","..332513....","...3313.....","..4433......",".44.33......","44.........."]
+};
+const tono = (h,f) => "#" + [1,3,5].map(i => { const v = parseInt(h.slice(i,i+2),16); return Math.round(f>0 ? v+(255-v)*f : v*(1+f)).toString(16).padStart(2,"0") }).join("");
+function icono(d,c){
+  const col = {1:c,2:tono(c,.45),3:tono(c,-.4),4:"#9a6434",5:"#ffffff",6:"#241a2b",7:"#36e07a"}, g = DIBUJOS[d];
+  return `<svg viewBox="0 0 12 ${g.length}" shape-rendering="crispEdges" aria-hidden="true">${g.map((f,y) => [...f].map((p,x) => p === "." ? "" : `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${col[p]}"/>`).join("")).join("")}</svg>`;
+}
+/* primera regla que coincide con el nombre */
+const ESTILO = [
+  [/^(Sakura|Semilla|Brote|Pétalo|Carmesí|Cherry)/,"corona","#e0283c"],[/Manzana/,"manzana","#f5b52e"],
+  [/^VIP/,"corona","#2fb84d"],[/^Chispa/,"corona","#2b78e4"],[/^Electro/,"corona","#d3262b"],[/^Trueno/,"corona","#cf2bb5"],[/^Rayo/,"corona","#e0a800"],
+  [/Notch/,"manzana","#f5b52e"],[/Totem/,"totem","#e6b84a"],
+  [/Tekken/,"peto","#3d7be0"],[/Valorant/,"peto","#a64be0"],[/Pokemon/,"peto","#c9a6e6"],[/Halo/,"peto","#7d9a3c"],[/Spiderman/,"peto","#e23636"],
+  [/Mojo/,"peto","#4b62c9"],[/Samurai/,"peto","#e8e2da"],[/Ben10/,"peto","#4ccf3a"],[/Doc/,"peto","#3fc98f"],[/Blakk/,"peto","#a3283a"],[/Eli/,"peto","#2fa3d9"],
+  [/Creeper/,"peto","#4fb83d"],[/Piglin/,"peto","#eda08a"],[/Dragon/,"peto","#6d4a8f"],[/Tormenta/,"peto","#37b6ee"],[/Tempestad/,"peto","#a644c4"],[/Zeus/,"peto","#f5b81f"],
+  [/Llave Tag/,"llave","#9b6be8"],[/Llave Koth/,"llave","#dd2b2b"],[/Llave Premium/,"llave","#f5822a"],[/Llave Custom/,"llave","#f07fd0"],[/Llave (Kits|Esen)/,"llave","#2c9cf2"],[/Llave Mult/,"llave","#4cb944"],[/Llave Leg/,"llave","#7d4fd1"],[/Llave/,"llave","#f2b61c"],
+  [/Dupli/,"pico","#3fd0ee"],[/Soul/,"pico","#8d78c4"],
+  [/Triple/,"pocion","#2fd39b"],[/Nivel/,"pocion","#5a86f0"],[/Velocidad/,"pocion","#9ad53a"],
+  [/Tolva/,"tolva","#8d93a3"],[/Chunk/,"bloque","#8d93a3"],[/Sellwand/,"vara","#e3a33c"],
+  [/Slot \+/,"huevo","#d17a92"],[/Raro/,"huevo","#35a8f5"],[/Legendario/,"huevo","#f29a1f"],[/Mítico/,"huevo","#7a3fc0"],
+  [/Multiplicador/,"moneda","#f7c325"],[/Slots/,"gema","#2fcf5b"],[/Esencias/,"gema","#f0465f"],
+  [/Rollback/,"corazon","#f5455c"],[/Discord/,"ticket","#3dbdf0"],[/Unblack/,"ticket","#dd3434"],[/Tag/,"ticket","#63c22e"],
+];
+const estilo = n => (ESTILO.find(e => e[0].test(n)) || [0,"gema","#c06ae0"]).slice(1);
+const ICONO_MODO = {Rangos:["corona","#f7b500"],GameBox:["espada","#b06cf0"],CartoonBox:["huevo","#45a6ee"],BajoterraBox:["gema","#ff8a2b"],FullPvP:["peto","#e84545"],Gens:["bloque","#a0a6b5"],Otros:["ticket","#63c22e"]};
+
+/* ========= PAISAJES ========= */
+function paisaje(id, cherry){
+  const c = $(id), x = c.getContext("2d"), W = 320, H = 100;
+  let s = cherry ? 21 : 7; const azar = () => (s = (s*16807) % 2147483647) / 2147483647;
+  const r = (col,a,b,w,h) => { x.fillStyle = col; x.fillRect(a,b,w,h) };
+  const cielo = cherry ? ["#1c0408","#33070e","#520c17","#781422","#a11e2e","#cc343f","#f2634f"] : ["#1b0730","#2b0b47","#40105f","#5f1a74","#8a2a7c","#bd4672","#ee7a52"];
+  cielo.forEach((col,i) => r(col,0,i*11,W,40));
+  for (let i=0;i<60;i++) r(i%4 ? "#ffffff88" : "#fff", azar()*W|0, azar()*40|0, 1, 1);
+  const nube = (a,b,w,col,som) => { r(som,a,b+3,w,4); r(col,a,b,w,4); r(col,a+6,b-4,w*.55|0,4) };
+  if (cherry){ r("#fff3d6",246,12,16,16); nube(170,24,34,"#b8404d","#842533"); nube(278,36,30,"#b8404d","#842533"); nube(20,52,30,"#9a2f3d","#701d2a") }
+  else {
+    nube(206,14,50,"#8f6aa8","#5f3f7c"); nube(264,22,46,"#7d5a98","#523470"); nube(150,20,36,"#694784","#472a63");
+    const rayo = (a,b,k) => [[9,8],[7,8],[5,8],[3,8],[1,8],[0,16],[8,7],[6,7],[5,6],[3,5],[2,4],[1,3],[0,2]].forEach(([p,w],i) => { r("#ffb300",a+p*k,b+i*3*k,w*k,3*k); r("#fff0a0",a+p*k,b+i*3*k,Math.min(w,3)*k,3*k) });
+    rayo(224,22,1.3); rayo(284,30,.8);
+  }
+  const loma = (base,amp,col,alto,f) => { for (let a=0;a<W;a+=8){ const h = base + Math.round((Math.sin(a*f)+Math.sin(a*f*2.3+1))*amp/4)*4; r(col,a,H-h,8,h); r(alto,a,H-h,8,2) } };
+  if (cherry){ loma(34,8,"#641320","#86202f",.025); loma(22,6,"#460c16","#631623",.04) }
+  else { loma(36,9,"#4d1b5e","#6d2b7c",.025); loma(24,7,"#371046","#52205f",.04) }
+  const suelo = a => 12 + Math.round(Math.sin(a*.035+2)*1.6)*2;
+  const arbol = (a,k) => { const y = H - suelo(a);
+    r(cherry?"#4a2030":"#2a1420",a,y-16*k,4,16*k);
+    const h = cherry ? ["#e8324a","#b01a30","#ff7281"] : ["#1f6b4a","#175239","#2c8a5e"];
+    r(h[1],a-10,y-24*k,24,10); r(h[0],a-10,y-26*k,24,7); r(h[0],a-6,y-32*k,16,8); r(h[2],a-6,y-32*k,16,2); r(h[2],a-10,y-26*k,5,2);
+    for (let i=0;i<9;i++) r(h[i%3],a-10+(azar()*22|0),y-26*k+(azar()*10|0),2,2) };
+  (cherry ? [150,196,232,272,306] : [150,188,262,308]).forEach((a,i) => arbol(a, i%2 ? 1 : 1.3));
+  for (let a=0;a<W;a+=4){ const h = suelo(a); r("#6b4226",a,H-h,4,h); r("#7d5030",a+(azar()*3|0),H-h+5+(azar()*5|0),2,2); r(cherry?"#63b552":"#3f9f4a",a,H-h,4,3); r(cherry?"#8fd873":"#62c760",a,H-h,4,1) }
+  if (cherry) for (let i=0;i<55;i++) r("#ff8a94",azar()*W|0,30+azar()*66|0,i%3?1:2,1);
+}
+
+/* ========= FOTOS (se cargan desde la tienda de RayoMC; sin internet sale el ícono pixelado) ========= */
+const CDN = "https://dunb17ur4ymx4.cloudfront.net/packages/images/", CAT = "https://cdn.tebex.io/webstore/1553320/images/1553320-";
+const FOTOS = [
+  [/^Supreme temp/,"d10b43057f392043444a489cdfffeb9d98db13c3.png"],[/^Supreme/,"3b3764e0e7a5632baee3ebfcfe514eb5c58698bf.png"],
+  [/^VIP/,"1198a9eb1e878889b4f2d75bfa84c9ead19c8ce7.png"],[/^Chispa/,"93b24b619d840f115253a5c0d401214b0e9925be.png"],[/^Electro/,"27a566c456c7b63b1941e43067bba104c19878be.png"],[/^Trueno/,"d64c0a5450c92675fb2ba5e41ea3f06b1d507e45.png"],[/^Rayo/,"80d394fc7044a48172de92db28b71c61031dc167.png"],
+  [/Tekken/,"7dac4efc587e9d0f9a98899fd9cebeb65926b702.png"],[/Valorant/,"d3b77010128dc17341a4361484b00b704c0c5fd7.png"],[/Pokemon/,"fb46c773091052a9010b95c78ac44ab1d12376e5.png"],[/Halo/,"4421d9010d1b465a987db24e49bd451a7b8405d2.png"],[/Spiderman/,"918bc3117ab9c6163078b49f9a9b92bf1dcbc60f.png"],[/Totem/,"ff5ef4624b5b982f1dc05c348ec802e51a6a4456.png"],[/Notch/,"a484290762c580292a1708847a093522e5db4f55.png"],
+  [/Mojo/,"e9e4a66c24cf74c9078ec541d7685b4a74d89f87.png"],[/Samurai/,"e821f457c92f42261137a4016ee786088035e7f9.png"],[/Ben10/,"a1fb5703bbb00a3e658b039b5b0d66c27a2bf09a.png"],
+  [/Doc$/,"63ddc38331803f9c14a50aed6a2112d2a3235602.webp"],[/Blakk/,"ca939989b37fbc166d86865c1a7957b56404d85c.webp"],[/Eli/,"820d33903ef99e56e659b242681995339d6efaa4.webp"],
+  [/Creeper/,"1c77c5625b73a05048bf9a4597097e33f5267acb.webp"],[/Piglin/,"dbd27b097c93303c9e940780b9d24474b1354fab.png"],[/Dragon/,"8dc98093fc2485c17f116e6db82cd39ced0914ec.webp"],
+  [/Tormenta/,"2b37104bf3479eb165b2412f5754e9d7530f2bf8.png"],[/Tempestad/,"0827e5e2db48278bd041705f435afe31f2838e22.png"],[/Zeus/,"a923dea25c4db94025fbaa0f8738526913d378ac.png"],
+  [/Gens\/Llave Tag/,"655ae019f4f820704c280c77c9ae16077541faa3.png"],[/Llave Tag/,"0f47866c8a38a904385b247c2fd0178e96410238.png"],[/Llave Koth/,"a95b835d8172f13df91bee544b50151eee64cf40.png"],[/Llave Premium/,"ff2097008cd46a7c998bb1a2e100418dbf126f45.png"],[/Llave Custom/,"8c1ce6bd531995945805ea93baa89a18654e5b5d.png"],[/Llave (Kits|Esen)/,"d8c5575ca87aa570caf7d50324b4cc4b34f360ef.png"],[/Llave Mult/,"f53248930804dda06bc44697c58a108ad5473a89.png"],[/Llave Leg/,"891447a7a35e5c6d4933a1e50fae893a3ea9e758.png"],[/Llave Rayo/,"8378c88128220379cf00c50f058511228df6dca5.png"],[/Llave Gens/,"c42ecaf2162a45847ac022ed86854582333f7a5b.png"],
+  [/Dupli/,"9d91bc6cf9ca9b4edbda5a47f95760f7c24623e2.png"],[/Soul/,"89b2623bbda8fa9525a4a971ee17997518f05920.png"],
+  [/Triple/,"b99223039d461652c549fd24e010bfb679c351d7.webp"],[/Drop Nivel/,"2a568098ec4d3571f7f04f267d7bd8db9287c1e1.webp"],[/Velocidad/,"aa690dc5274e6674611d2e9c82d0f33560ba4547.webp"],
+  [/Tolva/,"c87a77625f2e989f5d51f430fd340bb0f2eb9563.png"],[/Chunk/,"e03f9691ffaedb70b6e3cdf6708a8d25d583b7d6.png"],[/Sellwand/,"c67a9cba64291bfbf90de74e3749f909b50cfa87.png"],
+  [/Pet Slot \+1/,"07771ce819ad5cbc957c9f202d175e2eace6f14f.png"],[/Pet Slot/,"1fbec2af88efe65c9f52b2911c8360eafbb3fc59.png"],[/Raro/,"dba81be3c357a7bc5a34a1afce1420914b88f444.png"],[/Pet Legendario/,"45a008d8f6437f83bb5b9c932904645a5d8d3a90.png"],[/Mítico/,"a5bff4abd6a5d213573d6cd7f569791c6be90a09.png"],
+  [/Multiplicador x[24]$/,"874b9498ea647e2a1969d6a92cb81542116e0c8b.webp"],[/Multiplicador x6/,"7ab9885658f00e198327f8a439be7faf5697f31d.webp"],[/Multiplicador x8/,"b0e4e05ca462f5bdc1f182adafc03665395c0598.webp"],[/Multiplicador x10/,"881faef850d6940dded01788b04d2c867948f67d.webp"],
+  [/Slots \+3/,"37a95d02d70d0ba7e16644a01bd97bc3eceee70d.webp"],[/Slots \+5/,"73a0f170b850a3b486b654db138a88cdbd758487.webp"],[/Slots \+10/,"63d67a4d71fc517efb745431db18aeeb0af52db4.webp"],[/Slots/,"4d305bfcd93990fc235a9cbec96d151086924ae5.webp"],
+  [/500T/,"3f7a52af4ca15bda003278fe62f6ff9f24a21e9b.png"],[/2\.5Q/,"fe4eaba59839f69fff889af24cacf05c4c24336e.png"],[/5Q/,"15a43d065227d68eac38c223766b3671a89694c1.png"],
+  [/Básico/,"962c360b02206c1b6fb48e1bbf883395dcbb1bbb.png"],[/Intermedio/,"0fdf3964ccb0c2d0b9ee5c59ffd2ee79104b30e9.png"],[/Avanzado/,"528e1549481afffeb96dd5184746537820417f27.png"],[/Unban Premium/,"9560bf67848edcb6b4a3427f1c87697c033e096b.png"],[/Élite/,"94f970e6e6a934aa5b53c44fbcfa58241ad146df.png"],[/Unblack/,"2eff57e5a2a4e760c81fbec005a96f46db29d2df.png"],
+  [/Rollback/,"6e47de861e4f0a76347dd0bcfc0f181069971a08.png"],[/Discord/,"710420b0e6d3a2d121d3406e48f68d5ab11d7a29.png"],
+];
+const CATEGORIA = {"Rango global":"ec43c32c4c3414f5d82842aed2d15e8487f588ab",GameBox:"12f3deb0e7c2a2b34c3a965f37b294f9f87d0e15",CartoonBox:"4bbdbd55de976fe241df5758e5481f59e989eff6",BajoterraBox:"6bfadde8999c6722d7d5aaf0917ccb0a0032815b",FullPvP:"4bfd5645ee0ce4eff8cdb483ae06481944ddee24",Otros:"3eb79b2c4ba8a326616f4479f7d0bae464ae71aa"};
+const FOTOS_CHERRY = [
+  [/^Sakura/,"33b8cf6224cdc44e32b3964a122271b0e5660fa1.png"],
+  [/MemeBox\/Brote/,"6c4555d053148b60224a05890753cf01aa0946f9.png"],[/MemeBox\/Pétalo/,"7db2e2c3e102000bbf48b736ad66104cd61d3212.png"],[/MemeBox\/Carmesí/,"c2a3ca15dbaee94769bb786be14e845ba7f6a174.png"],[/MemeBox\/Cherry/,"00354045e91adc93ac2ce6e8f967dedea3f03688.png"],
+  [/^Semilla/,"77a7fd37c988bd0843d6c1a0ff3b11a19fc84077.png"],[/^Brote/,"301430653ccfe516af96ab8ae7c1162d0674f85d.png"],[/^Pétalo/,"860931f20e36f4c14274d292995b93edd3ed54aa.png"],[/^Carmesí/,"dc320f427b7fe183882b7b31e42b4e71d279914f.png"],[/^Cherry/,"75fb0c20fffdf5d61ffcdca2c8569bff7b45bae2.png"],
+  [/Llave Tag/,"e280804174db3669ab190e1fb52b564b48d41163.png"],[/Llave Koth/,"e0b15d012d6880d5f903e50f176b6756141bcd41.png"],[/Llave Leg/,"ad8981a06196f6dc4172d428c180097cb75c513c.png"],[/Llave Custom/,"2250a5573d9e4f1623ef3882a2e3aa3aa38979ee.png"],[/Llave Kits/,"c0776f2795f76cef919ce186a262ba45f9caf659.png"],
+  [/Meteor/,"1e9743ac7b597c9b94b22df136c3e2212666c417.webp"],[/Nexus/,"b29b28bdff8a925ae32cddd7fa14c128f054ee54.webp"],[/Eclipse/,"1536922976f0aea9a82986e8b573d5c7c4d73b29.png"],
+  [/Kit Totem x1/,"fc5316a4a775e2446e8a8ded659f8f4068b36549.png"],[/Totem/,"ff5ef4624b5b982f1dc05c348ec802e51a6a4456.png"],[/Notch/,"a484290762c580292a1708847a093522e5db4f55.png"],
+  [/Tierra/,"f29cbccf47e21120201af43753155efb5ad733be.png"],[/Aire/,"a5de28899167fc0a1a932046d1ae87b8bf27f3eb.png"],[/Burpy/,"76df5e82ef7353459f3b804b07d0d8f9eae242e4.webp"],[/Manzana/,"d788855024b574261f06996139c41554b74106ce.webp"],
+  [/Cosita/,"581f2978529229da7554efe5c66315a3cf41a353.png"],[/Skibidi/,"6563eaac70f6da66348553a2882bea6530835ffd.png"],[/Gigachad/,"a96b8794fc9112481404f87c4c3a9733230491b2.png"],
+  [/Rollback/,"9229d99ac9fdd245a6b193a1291950a18552e452.webp"],[/^Tag/,"fae5bf0112baae5b184e44f0f06b283be79761d7.webp"],
+];
+const CAT_CHERRY = {"Rango global":"ab86f3fc77947c11b2da0adb05234969eed6790c.jpg",LatamBox:"061954b6ba0eab1bd851f15214229397b35cd72b.png",BajoBox:"191b62e492a374230a67e24e96c0c2fc59eb0cde.png",MemeBox:"bacb3b5d0488e1e76c39e78665c372a611c3e4bd.png",Otros:"c4b93f561419797e9ab61a6dede3ff866b60b969.png"};
+/* si la foto no carga, se cambia por el ícono pixelado */
+const img = (src,d,c) => `<img src="${src}" alt="" data-d="${d}" data-c="${c}" onerror="this.outerHTML=icono(this.dataset.d,this.dataset.c)">`;
+function foto(n, modo, k){
+  const [d,c] = estilo(n), f = (k === "cherry" ? FOTOS_CHERRY : FOTOS).find(x => x[0].test(modo+"/"+n) || x[0].test(n));
+  return f ? img(CDN+f[1],d,c) : icono(d,c);
+}
+function fotoCat(n, k){
+  const [d,c] = ICONO_MODO[n] || ["bloque","#e0283c"];
+  if (k === "cherry") return img("https://cdn.tebex.io/webstore/1777399/images/1777399-"+CAT_CHERRY[n],d,c);
+  return CATEGORIA[n] ? img(CAT+CATEGORIA[n]+".png",d,c) : icono(d,c);
+}
+
+/* ========= FUNCIONAMIENTO ========= */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const guardar = (k,v) => { try{ localStorage.setItem(k,v) }catch{} };
+const leer = k => { try{ return localStorage.getItem(k) }catch{ return null } };
+let tc = parseFloat(leer("tc")) || TIPO_DE_CAMBIO;
+let redondear = leer("red") !== "no";
+const elegido = { rayo:[0,0], cherry:[0,0] };   // [categoría, subsección]
+const DATOS = { rayo:[{nombre:"Rango global", sup:true, nota:"Supreme sirve en todas las modalidades. Va a su precio original, sin descuento.", grupos:{Supreme:SUPREME}}, ...RAYO], cherry:[{nombre:"Rango global", sup:true, nota:"Sakura sirve en todas las modalidades. Va a su precio original, sin descuento.", grupos:{Sakura:SAKURA}}, ...CHERRY] };
+
+function soles(usd, desc){
+  const x = usd * (100 - desc) / 100 * tc;
+  return "S/ " + (redondear ? Math.max(.5, Math.round(x*2)/2) : x).toFixed(2);
+}
+function tarjeta(n,u,i,modo,sup,k){
+  return `<article class="prod" style="--i:${Math.min(i,10)}"><div class="foto-p">${foto(n,modo,k)}</div><h4>${n}</h4>` + (sup
+    ? `<div class="gran">${soles(u,0)}</div><div class="nego">Negociable</div>`
+    : `<div class="normal">Normal <s>${soles(u,0)}</s></div><div class="precios"><div class="precio"><span>-70%</span><b>${soles(u,70)}</b></div><div class="precio p80"><span>-80%</span><b>${soles(u,80)}</b></div></div>`) + `</article>`;
+}
+function pintarServidor(k){
+  const datos = DATOS[k], [i,j] = elegido[k], m = datos[i], subs = Object.keys(m.grupos), g = subs[j], ps = m.grupos[g], barra = $("#cats-"+k), sx = barra.scrollLeft;
+  barra.innerHTML = datos.map((z,x) => `<button aria-pressed="${x === i}"><span class="ico">${fotoCat(z.nombre,k)}</span>${z.nombre}</button>`).join("");
+  barra.scrollLeft = sx;
+  const lista = $("#lista-"+k), nota = g === "Rangos" ? `Estos rangos son permanentes y valen solo para ${m.nombre}.` : m.nota || "Elige qué quieres ver.";
+  lista.innerHTML = `<div class="cabeza"><h2>${m.nombre}</h2><p>${nota}</p>
+    ${subs.length > 1 ? `<div class="subs">${subs.map((s,x) => `<button aria-pressed="${x === j}"><span class="ico">${foto(m.grupos[s][0][0],m.nombre,k)}</span>${s}</button>`).join("")}</div>` : ""}</div>
+    <div class="${m.sup ? "sup" : ""}"><div class="titulo"><h3>${g}</h3>${(m.sup ? [0] : [70,80]).map(d => `<button class="copiar" data-d="${d}">Copiar ${d ? d+"%" : "precios"}</button>`).join("")}</div>
+    <div class="rejilla">${ps.map(([n,u],x) => tarjeta(n,u,x,m.nombre,m.sup,k)).join("")}</div></div>`;
+  const ir = (a,b,foco) => { elegido[k] = [a,b]; pintarServidor(k);
+    const el = foco === "c" ? $("#cats-"+k).children[a] : $("#lista-"+k+" .subs").children[b];
+    el.focus({preventScroll:true});
+    if (foco === "c"){
+      if (barra.scrollWidth > barra.clientWidth) barra.scrollLeft = el.offsetLeft - 60;
+      const tope = $("#lista-"+k).getBoundingClientRect().top + scrollY - (innerWidth <= 960 ? 80 : 18);
+      if (scrollY > tope) scrollTo(0,tope);
+    } };
+  [...barra.children].forEach((b,x) => b.onclick = () => ir(x,0,"c"));
+  $$("#lista-"+k+" .subs button").forEach((b,x) => b.onclick = () => ir(i,x,"s"));
+  $$("#lista-"+k+" .copiar").forEach(b => b.onclick = () => copiar(`${m.nombre} - ${g}${+b.dataset.d ? ` (${b.dataset.d}% dcto.)` : " (negociable)"}\n` + ps.map(([n,u]) => `${n} - ${soles(u,+b.dataset.d)}`).join("\n")));
+}
+function pintar(){
+  pintarServidor("rayo");
+  pintarServidor("cherry");
+  $("#nota span").textContent = `Precios en soles, calculados a S/ ${tc.toFixed(3)} por dólar${redondear ? " y redondeados a 50 céntimos" : ""}.`;
+  calcular();
+}
+function calcular(){
+  $$("#filas .cf").forEach(f => {
+    const u = parseFloat(f.querySelector(".u").value);
+    f.querySelectorAll("[data-p]").forEach(c => c.textContent = u > 0 ? soles(u,+c.dataset.p) : "–");
+  });
+}
+function agregar(foco){
+  const f = document.createElement("div"); f.className = "cf";
+  f.innerHTML = `<input class="campo n" placeholder="Nombre" aria-label="Producto"><input class="campo u" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" aria-label="Precio original en dólares">
+    ${[60,70,75,80].map(d => `<div class="val"><i>-${d}%</i><span data-p="${d}">–</span></div>`).join("")}<button class="quitar" aria-label="Quitar producto">×</button>`;
+  f.oninput = calcular;
+  f.onkeydown = e => { if (e.key === "Enter" && e.target.matches("input")) agregar(true) };
+  f.querySelector(".quitar").onclick = () => { f.remove(); if (!$("#filas .cf")) agregar() };
+  $("#filas").append(f);
+  if (foco) f.querySelector(".n").focus();
+}
+let reloj;
+function avisar(t){ const a = $("#aviso"); a.textContent = t; a.classList.add("ver"); clearTimeout(reloj); reloj = setTimeout(() => a.classList.remove("ver"), 1800) }
+async function copiar(t){
+  try { await navigator.clipboard.writeText(t); avisar("Lista copiada") }
+  catch {
+    const x = document.createElement("textarea"); x.value = t; document.body.append(x); x.select();
+    const ok = document.execCommand("copy"); x.remove(); avisar(ok ? "Lista copiada" : "No se pudo copiar");
+  }
+}
+function ver(v){
+  if (!["rayo","cherry","calc"].includes(v)) v = "rayo";
+  document.body.dataset.vista = v;
+  ["rayo","cherry","calc"].forEach(x => { $("#"+x).hidden = x !== v; $("#t-"+x).setAttribute("aria-selected", x === v) });
+}
+
+/* ========= PARTÍCULAS: chispas y rayos en RayoMC, pétalos en CherryBox ========= */
+let animado = leer("anim") !== "no";
+(() => {
+  const c = $("#particulas"), c2 = $("#chispas"), fondo = c.getContext("2d"), frente = c2.getContext("2d"), R = (a,b) => a + Math.random()*(b-a);
+  let x = fondo, W, H, ps = [], chispas = [], rayo = null, sig = 1200, antes = 0, vuelta = 0, mx = -999, my = -999;
+  const halo = document.createElement("canvas"); halo.width = halo.height = 32;
+  { const h = halo.getContext("2d"), g = h.createRadialGradient(16,16,0,16,16,16); g.addColorStop(0,"#fff3b8"); g.addColorStop(.2,"#ffc933"); g.addColorStop(1,"#ff990000"); h.fillStyle = g; h.fillRect(0,0,32,32) }
+  const medir = () => { W = innerWidth; H = innerHeight; const d = Math.min(devicePixelRatio||1,2); [c,c2].forEach(z => { z.width = W*d; z.height = H*d; z.getContext("2d").setTransform(d,0,0,d,0,0) });
+    ps = Array.from({length:Math.min(130,W/9|0)}, () => ({x:R(0,W),y:R(0,H),s:R(3,11),v:R(.6,2.2),f:R(0,6.3),g:R(.012,.035),dx:0,dy:0})) };
+  const nuevoRayo = () => { const p = [[R(W*.08,W*.92),0]]; let y = 0; const fin = H*R(.4,.65); while (y < fin){ y += R(16,38); p.push([p.at(-1)[0]+R(-26,26),y]) } return {p,vida:1} };
+  const estallar = (a,b,n) => { for (let i=0;i<n;i++){ const g = R(0,6.28), v = R(1.5,6.5); chispas.push({x:a,y:b,dx:Math.cos(g)*v,dy:Math.sin(g)*v-1.5,s:R(3,8),vida:1}) } };
+  const petalo = (a,b,s,f,al) => { x.save(); x.translate(a,b); x.rotate(f); x.globalAlpha = al; x.fillStyle = s > 7 ? "#ff3d52" : "#ff9aa3"; x.beginPath(); x.ellipse(0,0,s*.75,s*.4,0,0,7); x.fill(); x.restore() };
+  const luz = (a,b,s,al) => { x.globalAlpha = al; x.drawImage(halo,a-s,b-s,s*2,s*2) };
+  function cuadro(t){
+    const dt = Math.max(0,Math.min(50,t-antes))/16.7; antes = t;
+    fondo.clearRect(0,0,W,H); frente.clearRect(0,0,W,H);
+    const vista = document.body.dataset.vista, cherry = vista === "cherry";
+    for (const p of ps){
+      p.f += p.g*dt;
+      const a = p.x-mx, b = p.y-my, d = Math.hypot(a,b);
+      if (d < 110 && d > 0){ const k = (110-d)/110*.7*dt; p.dx += a/d*k; p.dy += b/d*k }   // se apartan del mouse
+      p.dx *= .93; p.dy *= .93;
+      p.x += (Math.sin(p.f)*(cherry ? 1.3 : .8)+p.dx)*dt; p.y += ((cherry ? p.v : -p.v)+p.dy)*dt;
+      if (p.y < -14){ p.y = H+12; p.x = R(0,W) } else if (p.y > H+14){ p.y = -12; p.x = R(0,W) }
+      if (p.x < -14) p.x = W+12; else if (p.x > W+14) p.x = -12;
+      cherry ? petalo(p.x,p.y,p.s,p.f,.7) : luz(p.x,p.y,p.s,.35+.6*Math.abs(Math.sin(p.f*1.7)));
+    }
+    chispas = chispas.filter(q => q.vida > 0); x = frente;
+    for (const q of chispas){ q.x += q.dx*dt; q.y += q.dy*dt; q.dy += .13*dt; q.vida -= .024*dt; const v = Math.max(0,q.vida); cherry ? petalo(q.x,q.y,q.s,q.x*.05,v) : luz(q.x,q.y,q.s,v) }
+    x.globalAlpha = 1; x = fondo;
+    if (vista === "rayo" && scrollY < 500 && animado){
+      if (!rayo && t > sig){ rayo = nuevoRayo(); const [a,b] = rayo.p.at(-1); estallar(a,b-scrollY,22) }
+      if (rayo){ x.lineJoin = "bevel"; x.beginPath(); rayo.p.forEach(([a,b]) => x.lineTo(a,b-scrollY));
+        x.globalAlpha = rayo.vida*.25; x.strokeStyle = "#ffb300"; x.lineWidth = 14; x.stroke();
+        x.globalAlpha = rayo.vida*.9; x.strokeStyle = "#fff0b0"; x.lineWidth = 3; x.stroke();
+        rayo.vida -= .022*dt; if (rayo.vida <= 0){ rayo = null; sig = t+R(2500,5000) } }
+    }
+    x.globalAlpha = 1;
+    vuelta = animado ? requestAnimationFrame(cuadro) : 0;
+  }
+  const aplicar = () => { document.body.classList.toggle("quieto",!animado); $("#pausa").textContent = animado ? "Pausar animaciones" : "Activar animaciones"; cancelAnimationFrame(vuelta); if (!animado){ rayo = null; chispas = [] } vuelta = requestAnimationFrame(cuadro) };
+  $("#pausa").onclick = () => { animado = !animado; guardar("anim", animado ? "si" : "no"); aplicar() };
+  addEventListener("resize", () => { medir(); if (!animado) aplicar() });
+  addEventListener("pointermove", e => { if (!animado) return; mx = e.clientX; my = e.clientY;
+    document.body.style.setProperty("--mx",(mx/W*2-1).toFixed(3)); document.body.style.setProperty("--my",(my/H*2-1).toFixed(3)) });
+  document.documentElement.addEventListener("pointerleave", () => mx = my = -999);
+  addEventListener("pointerdown", e => { if (animado) estallar(e.clientX,e.clientY,18) });
+  /* las tarjetas se inclinan siguiendo el mouse */
+  let tarj = null;
+  const soltar = () => { if (tarj) tarj.style.transform = ""; tarj = null };
+  addEventListener("pointermove", e => { if (!animado || e.pointerType !== "mouse") return;
+    const p = e.target.closest?.(".prod"); if (p !== tarj){ soltar(); tarj = p } if (!p) return;
+    const b = p.getBoundingClientRect(), a = (e.clientX-b.left)/b.width-.5, o = (e.clientY-b.top)/b.height-.5;
+    p.style.transform = `perspective(800px) rotateX(${(-o*10).toFixed(1)}deg) rotateY(${(a*12).toFixed(1)}deg) translateY(-5px)` });
+  medir(); aplicar();
+})();
+
+$$(".tabs button").forEach(b => b.onclick = () => { ver(b.dataset.v); history.replaceState(null,"","#"+b.dataset.v); scrollTo(0,0) });
+$("#tc").value = tc; $("#red").checked = redondear;
+$("#tc").oninput = e => { const v = parseFloat(e.target.value); if (v > 0){ tc = v; guardar("tc",v); pintar() } };
+$("#red").onchange = e => { redondear = e.target.checked; guardar("red", redondear ? "si" : "no"); pintar() };
+$("#mas").onclick = () => agregar(true);
+$$("[data-c].copiar").forEach(b => b.onclick = () => {
+  const l = $$("#filas .cf").map(f => [f.querySelector(".n").value.trim() || "Producto", parseFloat(f.querySelector(".u").value)]).filter(x => x[1] > 0);
+  l.length ? copiar(l.map(([n,u]) => `${n} - ${soles(u,+b.dataset.c)}`).join("\n")) : avisar("Primero escribe un precio");
+});
+paisaje("#cv-rayo", false); paisaje("#cv-cherry", true);
+agregar(); pintar(); ver(location.hash.slice(1));
+</script>
+</body>
+</html>
